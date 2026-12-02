@@ -1,0 +1,38 @@
+{
+  "sha": "23dfc2e8e9975ae41822191c6d7fa473d6d31891",
+  "date": "2026-12-02T02:55:14.081Z",
+  "tsc": {
+    "errors": 1
+  },
+  "eslint": {
+    "errors": 8,
+    "warnings": 0
+  },
+  "tests": {
+    "total": 31,
+    "passed": 30,
+    "failed": 1
+  },
+  "build": {
+    "ok": true
+  },
+  "bundle": {
+    "jsGz": 3222984,
+    "cssGz": 62084
+  },
+  "qa": {
+    "pages": 21,
+    "axe": {
+      "critical": 24,
+      "serious": 31,
+      "moderate": 42,
+      "minor": 0
+    },
+    "consoleErrors": 46,
+    "failedRequests": 43,
+    "overflowPages": 0,
+    "isolated": true,
+    "coop": "same-origin",
+    "coep": "require-corp"
+  }
+}

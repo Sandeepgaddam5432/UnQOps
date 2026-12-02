@@ -1,0 +1,116 @@
+{
+  "sha": "23dfc2e8e9975ae41822191c6d7fa473d6d31891",
+  "ref": "redesign/futuristic-ui-v1",
+  "run": "46797662247",
+  "date": "2026-12-02T02:55:14.081Z",
+  "install": {
+    "code": 0,
+    "secs": 9
+  },
+  "typecheck": {
+    "code": 2,
+    "secs": 16
+  },
+  "eslint": {
+    "errors": 8,
+    "warnings": 0,
+    "files": 8,
+    "sample": [
+      "components/@settings/tabs/connections/GithubConnection.tsx: 1e/0w",
+      "components/@settings/tabs/connections/components/CreateBranchDialog.tsx: 1e/0w",
+      "components/@settings/tabs/mcp/McpServerList.tsx: 1e/0w",
+      "components/@settings/tabs/providers/cloud/CloudProvidersTab.tsx: 1e/0w",
+      "components/chat/ChatBox.tsx: 1e/0w",
+      "components/deploy/DeployAlert.tsx: 1e/0w",
+      "components/ui/Button.tsx: 1e/0w",
+      "components/ui/ColorSchemeDialog.tsx: 1e/0w"
+    ]
+  },
+  "test": {
+    "code": 1,
+    "secs": 4
+  },
+  "build": {
+    "code": 0,
+    "secs": 48
+  },
+  "serve": {
+    "code": 0,
+    "secs": null
+  },
+  "qa-install": {
+    "code": 0,
+    "secs": 32
+  },
+  "tour": {
+    "code": 0,
+    "secs": 181
+  },
+  "lighthouse": {
+    "code": 0,
+    "secs": 159
+  },
+  "tsc": {
+    "errors": 1,
+    "sample": [
+      "functions/[[path]].ts:5 TS2307 Cannot find module '../build/server' or its corresponding type declarations."
+    ]
+  },
+  "tests": {
+    "total": 31,
+    "passed": 30,
+    "failed": 1,
+    "failedNames": [
+      "message-parser.spec.ts › StreamingMessageParser invalid or incomplete artifacts should correctly parse chunks and strip out unqops artifacts"
+    ]
+  },
+  "bundle": {
+    "jsRaw": 14082941,
+    "jsGz": 3222984,
+    "cssRaw": 337383,
+    "cssGz": 62084,
+    "fontBytes": 0,
+    "jsFiles": 321,
+    "top": [
+      {
+        "file": "Header-BHrMYVe0.js",
+        "gz": 1108009
+      },
+      {
+        "file": "wasm-CG6Dc4jp.js",
+        "gz": 230293
+      },
+      {
+        "file": "emacs-lisp-BX77sIaO.js",
+        "gz": 196957
+      },
+      {
+        "file": "components-xz3w7t4N.js",
+        "gz": 82606
+      },
+      {
+        "file": "wolfram-C3FkfJm5.js",
+        "gz": 77054
+      },
+      {
+        "file": "index.es-CFvIDR7M.js",
+        "gz": 51470
+      }
+    ]
+  },
+  "qa": {
+    "pages": 21,
+    "axe": {
+      "critical": 24,
+      "serious": 31,
+      "moderate": 42,
+      "minor": 0
+    },
+    "consoleErrors": 46,
+    "failedRequests": 43,
+    "overflowPages": 0,
+    "isolated": true,
+    "coop": "same-origin",
+    "coep": "require-corp"
+  }
+}

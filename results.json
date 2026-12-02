@@ -1,0 +1,1734 @@
+[
+  {
+    "route": "home",
+    "path": "/",
+    "viewport": "375",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 1,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/home__375.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "home",
+    "path": "/",
+    "viewport": "768",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "sample": ".gap-4.flex-col.items-center > .text-gray-500"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/home__768.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "home",
+    "path": "/",
+    "viewport": "1440",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "sample": ".gap-4.flex-col.items-center > .text-gray-500"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/home__1440.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "home",
+    "path": "/",
+    "viewport": "1440",
+    "theme": "light",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 1,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/home__1440__light.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "home",
+    "path": "/",
+    "viewport": "1440",
+    "theme": "dark",
+    "state": "sidebar-open",
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "sample": ".gap-4.flex-col.items-center > .text-gray-500"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 11,
+          "help": "All page content should be contained by landmarks",
+          "sample": ".h-12"
+        }
+      ]
+    },
+    "shot": "shots/home__1440__sidebar-open.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "chat-missing",
+    "path": "/chat/qa-missing",
+    "viewport": "375",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/chat-missing__375.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/chat/qa-missing",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase",
+      "net::ERR_ABORTED http://127.0.0.1:8788/?_data=routes%2F_index"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "chat-missing",
+    "path": "/chat/qa-missing",
+    "viewport": "768",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 3,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "sample": ".gap-4.flex-col.items-center > .text-gray-500"
+        },
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/chat-missing__768.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/chat/qa-missing",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_ABORTED http://127.0.0.1:8788/?_data=routes%2F_index",
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "chat-missing",
+    "path": "/chat/qa-missing",
+    "viewport": "1440",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 3,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "sample": ".gap-4.flex-col.items-center > .text-gray-500"
+        },
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/chat-missing__1440.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/chat/qa-missing",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase",
+      "net::ERR_ABORTED http://127.0.0.1:8788/?_data=routes%2F_index"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "git",
+    "path": "/git",
+    "viewport": "375",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 1,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/git__375.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/git",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase",
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/c7543e29-914e-4a9a-b697-f839cfda4f73",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/56ceab4d-b679-4975-82d3-9c798671e3b3",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/9c5213f5-bcab-457d-b83a-3265312827aa",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/0c1f66ab-3823-422b-82be-aa7e30603bdc",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/94452106-9aea-4db8-8385-cff74143ffac",
+      "net::ERR_ABORTED https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/blitz.343e849c.js",
+      "net::ERR_ABORTED https://stackblitz.com/.localservice@preview.shared_worker.343e849c.js"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "git",
+    "path": "/git",
+    "viewport": "768",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "sample": ".gap-4.flex-col.items-center > .text-gray-500"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/git__768.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/git",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase",
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/e72e32b0-55d0-4177-8efc-6546e67a410d",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/b543093e-6887-45b5-86d3-28a5657299e4",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/d4186c62-109b-4a10-8be7-857f5cd6d83f",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/e7196618-b2fd-415a-94ff-f953a8523803",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/5864c961-c8f2-413d-b224-6c999ee24151",
+      "net::ERR_ABORTED https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/blitz.343e849c.js",
+      "net::ERR_ABORTED https://stackblitz.com/.localservice@preview.shared_worker.343e849c.js"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "git",
+    "path": "/git",
+    "viewport": "1440",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "sample": ".gap-4.flex-col.items-center > .text-gray-500"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/git__1440.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/git",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase",
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/05207fef-9210-406b-8737-deabc82371aa",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/43825907-b085-4a40-8afc-c66b2b790160",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/35ac6893-8f3c-4313-aba1-28a2971ae705",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/22d25807-a212-4bca-add0-561593768890",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/d78db580-d828-453b-b261-aef2b2d6579e",
+      "net::ERR_ABORTED https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/blitz.343e849c.js",
+      "net::ERR_ABORTED https://stackblitz.com/.localservice@preview.shared_worker.343e849c.js"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "git",
+    "path": "/git",
+    "viewport": "1440",
+    "theme": "light",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/",
+    "crossOriginIsolated": true,
+    "title": "unqops",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 1,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 2,
+        "serious": 1,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "ARIA input fields must have an accessible name",
+          "sample": "div[aria-controls=\"provider-listbox\"]"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text",
+          "sample": ".p-1\\.5"
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Images must have alternative text",
+          "sample": "img[height=\"20\"]"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 5,
+          "help": "All page content should be contained by landmarks",
+          "sample": "#intro"
+        }
+      ]
+    },
+    "shot": "shots/git__1440__light.webp",
+    "consoleErrors": [
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/git",
+      "Failed to load resource: net::ERR_FAILED @ https://cdn.simpleicons.org/supabase",
+      "Access to image at 'https://cdn.simpleicons.org/supabase' from origin 'http://127.0.0.1:8788' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8788/"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "net::ERR_FAILED https://cdn.simpleicons.org/supabase",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/0f9c2caa-8410-44b0-a7cb-ff0e404fbd9d",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/0cbf9eaa-ab30-482d-be59-a51b97b7f9f2",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/e85f789b-25bf-45f0-8c7d-7c6a963d5ae8",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/4fe3b806-17ef-42ba-8d6d-e887968e5074",
+      "net::ERR_ABORTED blob:https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/0a4e599f-8654-41fa-9f1b-16fb13b64aae",
+      "net::ERR_ABORTED https://zpiughoqw4i5i83o6w8nngu1efc1vr-ztj3.w-credentialless-staticblitz.com/blitz.343e849c.js",
+      "net::ERR_ABORTED https://stackblitz.com/.localservice@preview.shared_worker.343e849c.js"
+    ],
+    "badResponses": []
+  },
+  {
+    "route": "wc-preview",
+    "path": "/webcontainer/preview/qa-demo",
+    "viewport": "375",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/webcontainer/preview/qa-demo",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 0,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "frame-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Frames must have an accessible name",
+          "sample": "iframe iframe"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 2,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 2,
+          "help": "Page should contain a level-one heading",
+          "sample": "html"
+        }
+      ]
+    },
+    "shot": "shots/wc-preview__375.webp",
+    "consoleErrors": [
+      "A bad HTTP response code (403) was received when fetching the script. @ ",
+      "TypeError: Failed to register a ServiceWorker for scope ('https://qa-demo.local-credentialless.webcontainer-api.io/') with script ('https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@service.worker.88 @ https://qa-demo.local-credentialless.webcontainer-api.io/",
+      "Failed to load resource: the server responded with a status of 403 () @ https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@sw-install-error.88d3a49b591611919d7d64c44b90ff5f"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": [
+      "403 https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@sw-install-error.88d3a49b591611919d7d64c44b90ff5f8e939906.html"
+    ]
+  },
+  {
+    "route": "wc-preview",
+    "path": "/webcontainer/preview/qa-demo",
+    "viewport": "768",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/webcontainer/preview/qa-demo",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 0,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "frame-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Frames must have an accessible name",
+          "sample": "iframe iframe"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 2,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 2,
+          "help": "Page should contain a level-one heading",
+          "sample": "html"
+        }
+      ]
+    },
+    "shot": "shots/wc-preview__768.webp",
+    "consoleErrors": [
+      "A bad HTTP response code (403) was received when fetching the script. @ ",
+      "TypeError: Failed to register a ServiceWorker for scope ('https://qa-demo.local-credentialless.webcontainer-api.io/') with script ('https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@service.worker.88 @ https://qa-demo.local-credentialless.webcontainer-api.io/",
+      "Failed to load resource: the server responded with a status of 403 () @ https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@sw-install-error.88d3a49b591611919d7d64c44b90ff5f"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": [
+      "403 https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@sw-install-error.88d3a49b591611919d7d64c44b90ff5f8e939906.html"
+    ]
+  },
+  {
+    "route": "wc-preview",
+    "path": "/webcontainer/preview/qa-demo",
+    "viewport": "1440",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/webcontainer/preview/qa-demo",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 0,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 2,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "frame-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Frames must have an accessible name",
+          "sample": "iframe iframe"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 2,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 2,
+          "help": "Page should contain a level-one heading",
+          "sample": "html"
+        }
+      ]
+    },
+    "shot": "shots/wc-preview__1440.webp",
+    "consoleErrors": [
+      "A bad HTTP response code (403) was received when fetching the script. @ ",
+      "TypeError: Failed to register a ServiceWorker for scope ('https://qa-demo.local-credentialless.webcontainer-api.io/') with script ('https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@service.worker.88 @ https://qa-demo.local-credentialless.webcontainer-api.io/",
+      "Failed to load resource: the server responded with a status of 403 () @ https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@sw-install-error.88d3a49b591611919d7d64c44b90ff5f"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": [
+      "403 https://qa-demo.local-credentialless.webcontainer-api.io/.localservice@sw-install-error.88d3a49b591611919d7d64c44b90ff5f8e939906.html"
+    ]
+  },
+  {
+    "route": "wc-connect",
+    "path": "/webcontainer/connect/qa-demo",
+    "viewport": "375",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": null,
+      "coep": null,
+      "contentType": "text/html"
+    },
+    "finalUrl": "/webcontainer/connect/qa-demo",
+    "crossOriginIsolated": false,
+    "title": "Connect to WebContainer",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 0,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Page should contain a level-one heading",
+          "sample": "html"
+        }
+      ]
+    },
+    "shot": "shots/wc-connect__375.webp",
+    "consoleErrors": [],
+    "pageErrors": [
+      "Error: This page must have an opener. You must serve it with appropriate headers"
+    ],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "route": "wc-connect",
+    "path": "/webcontainer/connect/qa-demo",
+    "viewport": "768",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": null,
+      "coep": null,
+      "contentType": "text/html"
+    },
+    "finalUrl": "/webcontainer/connect/qa-demo",
+    "crossOriginIsolated": false,
+    "title": "Connect to WebContainer",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 0,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Page should contain a level-one heading",
+          "sample": "html"
+        }
+      ]
+    },
+    "shot": "shots/wc-connect__768.webp",
+    "consoleErrors": [],
+    "pageErrors": [
+      "Error: This page must have an opener. You must serve it with appropriate headers"
+    ],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "route": "wc-connect",
+    "path": "/webcontainer/connect/qa-demo",
+    "viewport": "1440",
+    "theme": "dark",
+    "state": null,
+    "status": 200,
+    "headers": {
+      "coop": null,
+      "coep": null,
+      "contentType": "text/html"
+    },
+    "finalUrl": "/webcontainer/connect/qa-demo",
+    "crossOriginIsolated": false,
+    "title": "Connect to WebContainer",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 0,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Page should contain a level-one heading",
+          "sample": "html"
+        }
+      ]
+    },
+    "shot": "shots/wc-connect__1440.webp",
+    "consoleErrors": [],
+    "pageErrors": [
+      "Error: This page must have an opener. You must serve it with appropriate headers"
+    ],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "route": "not-found",
+    "path": "/__qa-not-found",
+    "viewport": "375",
+    "theme": "dark",
+    "state": null,
+    "status": 404,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/__qa-not-found",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 981,
+    "clientWidth": 980,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "All page content should be contained by landmarks",
+          "sample": "h1"
+        }
+      ]
+    },
+    "shot": "shots/not-found__375.webp",
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8788/__qa-not-found",
+      "Fn @ http://127.0.0.1:8788/assets/components-xz3w7t4N.js"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": [
+      "404 http://127.0.0.1:8788/__qa-not-found"
+    ]
+  },
+  {
+    "route": "not-found",
+    "path": "/__qa-not-found",
+    "viewport": "768",
+    "theme": "dark",
+    "state": null,
+    "status": 404,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/__qa-not-found",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "All page content should be contained by landmarks",
+          "sample": "h1"
+        }
+      ]
+    },
+    "shot": "shots/not-found__768.webp",
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8788/__qa-not-found",
+      "Fn @ http://127.0.0.1:8788/assets/components-xz3w7t4N.js"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": [
+      "404 http://127.0.0.1:8788/__qa-not-found"
+    ]
+  },
+  {
+    "route": "not-found",
+    "path": "/__qa-not-found",
+    "viewport": "1440",
+    "theme": "dark",
+    "state": null,
+    "status": 404,
+    "headers": {
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "contentType": "text/html"
+    },
+    "finalUrl": "/__qa-not-found",
+    "crossOriginIsolated": true,
+    "title": "",
+    "lang": "en",
+    "landmarks": {
+      "main": 0,
+      "nav": 0,
+      "header": 0,
+      "h1": 1,
+      "skipLink": false
+    },
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": [],
+    "axe": {
+      "counts": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 2,
+        "minor": 0
+      },
+      "rules": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Documents must have <title> element to aid in navigation",
+          "sample": "html"
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Document should have one main landmark",
+          "sample": "html"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "All page content should be contained by landmarks",
+          "sample": "h1"
+        }
+      ]
+    },
+    "shot": "shots/not-found__1440.webp",
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8788/__qa-not-found",
+      "Fn @ http://127.0.0.1:8788/assets/components-xz3w7t4N.js"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": [
+      "404 http://127.0.0.1:8788/__qa-not-found"
+    ]
+  },
+  {
+    "route": "welcome",
+    "path": "/welcome",
+    "viewport": "-",
+    "theme": "-",
+    "skipped": "not built yet (404)"
+  },
+  {
+    "route": "api-health",
+    "path": "/api/health",
+    "viewport": "-",
+    "theme": "-",
+    "kind": "api",
+    "status": 200,
+    "body": "{\"status\":\"healthy\",\"timestamp\":\"2026-12-02T02:52:34.945Z\"}"
+  }
+]

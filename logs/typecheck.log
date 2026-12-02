@@ -1,0 +1,6 @@
+
+> unqops@1.0.0 typecheck /home/runner/work/UnQOps/UnQOps
+> tsc
+
+functions/[[path]].ts(5,37): error TS2307: Cannot find module '../build/server' or its corresponding type declarations.
+ ELIFECYCLE  Command failed with exit code 2.
