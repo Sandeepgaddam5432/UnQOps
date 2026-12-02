@@ -14,7 +14,7 @@ Scope of the redesign = **presentation layer only**. Everything in §10 ("Do-not
 | Runtime | WebContainer (`@webcontainer/api` 1.6.1-internal.1), xterm, CodeMirror 6, isomorphic-git, IndexedDB chat persistence |
 | Theme switch | `html[data-theme="dark"|"light"]`; inline script in `root.tsx` reads `localStorage.bolt_theme`, else `prefers-color-scheme`; store `app/lib/stores/theme.ts` (`DEFAULT_THEME = 'light'`). In `variables.scss` the dark block is `:root, :root[data-theme='dark']` and comes last, so **no attribute ⇒ dark tokens**. |
 | **Cross-origin isolation** | `app/entry.server.tsx` sets `Cross-Origin-Embedder-Policy: require-corp` and `Cross-Origin-Opener-Policy: same-origin` on every **SSR HTML** response. Static assets are same-origin, fine under COEP. **Anything we add must be same-origin or CORP/CORS-enabled.** |
-| Rendering | `root.tsx` `Layout` renders `children` inside `<ClientOnly>`, so the SSR HTML is an empty shell. **No error boundary and no 404 UI anywhere** (`grep ErrorBoundary app` = 0 hits). Unmatched routes render blank. |
+| Rendering | `root.tsx` `Layout` renders `children` inside `<ClientOnly>`, so the SSR HTML is an empty shell. **No error boundary and no 404 UI anywhere** (`grep ErrorBoundary app` = 0 hits). Unmatched routes fall through to Remix's default boundary: a **plain unstyled "404 Not Found"** text on a white page (HTTP 404), ignoring the theme. |
 | Fonts today | Inter 400–700 hot-linked from `fonts.googleapis.com` (in `root.tsx` `links`); CodeMirror asks for `Roboto Mono` (never loaded); terminal asks for `Menlo` |
 | Baseline problems (not ours) | 1 `tsc` error in `functions/[[path]].ts` (needs `build/`), 8 prettier-as-eslint errors, `message-parser.spec.ts` 30/31 pass |
 | Tracked env files | `.env.example`, `.env.production` (templates). **Never edit or stage `.env*`.** |
@@ -31,7 +31,7 @@ Scope of the redesign = **presentation layer only**. Everything in §10 ("Do-not
 | R3 | `/git?url=…` | `git.tsx` | page | `Header` + `GitUrlImport` (isomorphic-git clone, `LoadingOverlay`, then redirects into a chat). Without `url` only the shell shows | no `url`; Lighthouse |
 | R4 | `/webcontainer/preview/:id` | `webcontainer.preview.$id.tsx` | standalone iframe host | bare full-viewport iframe + BroadcastChannel; no chrome, no loading/empty state | screenshot, axe |
 | R5 | `/webcontainer/connect/:id` | `webcontainer.connect.$id.tsx` | HTML response | hand-written HTML string; loads `@webcontainer/api` connect from **jsDelivr** (cross-origin). Leave as is | status + console |
-| R6 | any unmatched URL | — | **missing 404** | blank page | `/__qa-not-found` (baseline = blank) |
+| R6 | any unmatched URL | — | **missing 404** | Remix default: unstyled white "404 Not Found" text | `/__qa-not-found` (baseline = unstyled default 404) |
 | A* | `/api/*`: health, chat, enhancer, llmcall, models, models/:provider, check-env-key, export-api-keys, git-proxy/*, github-template, mcp-check, mcp-update-config, netlify-deploy, vercel-deploy, supabase (+query, +variables), system/{diagnostics,disk-info,git-info}, update | `api.*.ts` | JSON / streams | **No UI. Contract frozen.** | `/api/health` status only |
 
 `/welcome` (landing) does **not** exist yet. It is created in Stage 5 and must not displace `/`.
@@ -116,7 +116,7 @@ Prompt textarea (`ChatBox`), model / provider select + API-key inputs (`APIKeyMa
 | Preview with no server | `Preview.tsx` |
 | Binary / unsupported file | `editor/codemirror/BinaryContent` |
 | Chat not found / DB unavailable | toast + redirect (`useChatHistory`) |
-| **404 / 500 / route error** | **none (blank)** |
+| **404 / 500 / route error** | **none (Remix default unstyled text)** |
 | Rate-limit and starter-template failures | toasts in `Chat.client` |
 
 ## 10. Do-not-touch (behaviour contract)
@@ -130,3 +130,15 @@ Prompt textarea (`ChatBox`), model / provider select + API-key inputs (`APIKeyMa
 ## 11. QA route matrix (Stage 1 pipeline)
 
 `qa/routes.mjs` visits R1 `/`, R2 `/chat/qa-missing`, R3 `/git`, R4 `/webcontainer/preview/qa-demo`, R5 `/webcontainer/connect/qa-demo`, R6 `/__qa-not-found`, `/api/health` (status only) × **375×812, 768×1024, 1440×900** (dark forced via `localStorage.bolt_theme`) + light variants of R1/R3 at 1440×900. Lighthouse (mobile + desktop) on R1 and R3, plus `/welcome` once it exists.
+
+## 12. Baseline findings from the first CI run (commit `5d45b55`, see `docs/redesign/baseline/`)
+
+Facts observed in the *old* UI that stages 2–4 must address (none are caused by the redesign):
+
+- `/git` and `/chat/qa-missing` both end on `/` (no `url` → redirect; missing chat → redirect).
+- Two **critical** axe rules on every app page: `button-name` (icon-only buttons without labels) and `image-alt` (logo `<img alt="logo">` duplicates / other imgs without alt). Serious: `aria-input-field-name` (provider/model comboboxes), `document-title` (webcontainer pages + 404 have no `<title>`), `color-contrast` (`text-gray-500` on dark), `frame-title`. Moderate: no `<main>` landmark, content outside landmarks, no `<h1>` on some pages.
+- `https://cdn.simpleicons.org/supabase` is loaded as a cross-origin image and **blocked by COEP** (console error + failed request on every app page) → self-host the icon.
+- At 375 px the import-button row (`Import Chat / Import Folder / Clone a Git Repo`) is clipped inside its container (the page-level overflow check passes because the clipping happens in an inner flex row) → fix in Stage 4; QA should also check inner clipping.
+- The purple `BackgroundRays` blobs and the default system sans (Inter is hot-linked and unavailable under CI) are the whole visual identity today.
+- `/webcontainer/connect/*` throws `This page must have an opener` when opened directly (expected; it is a popup helper) and `/webcontainer/preview/*` registers a service worker against `*.webcontainer-api.io` (403 in CI). These are normal for direct visits, treat as known noise.
+- Client bundle is huge: **3.1 MB gz JS / 321 files**; largest chunk `Header-*.js` ≈ 1.08 MB gz (shiki languages, CodeMirror, etc.). Lighthouse mobile perf on `/` is 33. Out of scope for the redesign except: do not make it worse, keep landing (`/welcome`) in its own lean chunk.
