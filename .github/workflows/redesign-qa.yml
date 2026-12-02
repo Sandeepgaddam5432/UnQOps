@@ -1,0 +1,101 @@
+name: Redesign QA
+
+# Heavy checks for the redesign/futuristic-ui-v1 branch run HERE, never in the agent sandbox.
+# Writes ONLY the orphan branch `redesign-qa-results` (force-pushed, one commit per run, message contains the tested SHA).
+on:
+  push:
+    branches: ['redesign/**']
+    paths-ignore:
+      - 'docs/redesign/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redesign-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  QA_OUT: /tmp/qa-out
+  QA_BASE: http://127.0.0.1:8788
+  HUSKY: '0'
+  CI: '1'
+
+jobs:
+  qa:
+    name: Build, serve, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.4.0
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.15.1
+          cache: pnpm
+
+      - name: Prepare output dir
+        run: mkdir -p "$QA_OUT/logs" "$QA_OUT/status" "$QA_OUT/shots"
+
+      - name: Install dependencies
+        run: bash qa/ci/step.sh install bash -c 'pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile'
+
+      - name: Typecheck (before build, matches the documented baseline of 1 error)
+        run: bash qa/ci/step.sh typecheck pnpm run typecheck
+
+      - name: Lint (eslint app)
+        run: bash qa/ci/step.sh eslint pnpm exec eslint app -f json -o "$QA_OUT/eslint.json"
+
+      - name: Unit tests (vitest)
+        run: bash qa/ci/step.sh test pnpm exec vitest --run --reporter=json --outputFile="$QA_OUT/vitest.json"
+
+      - name: Production build
+        run: bash qa/ci/step.sh build pnpm run build
+
+      - name: Serve build (wrangler pages dev, COOP/COEP via entry.server)
+        run: bash qa/ci/serve.sh
+
+      - name: Install QA tooling (Playwright, axe, Lighthouse)
+        run: |
+          bash qa/ci/step.sh qa-install bash -c 'cd qa && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium'
+
+      - name: Playwright tour (routes × viewports)
+        run: |
+          if [ "$(cat "$QA_OUT/status/serve.code" 2>/dev/null)" = "0" ]; then
+            bash qa/ci/step.sh tour node qa/run.mjs
+          else
+            echo "server not up – skipping tour"
+          fi
+
+      - name: Lighthouse
+        run: |
+          if [ "$(cat "$QA_OUT/status/serve.code" 2>/dev/null)" = "0" ]; then
+            bash qa/ci/step.sh lighthouse node qa/lighthouse.mjs
+          else
+            echo "server not up – skipping lighthouse"
+          fi
+
+      - name: Collect + summarise
+        if: always()
+        run: |
+          node qa/collect.mjs
+          node qa/summary.mjs
+          cat "$QA_OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stop server
+        if: always()
+        run: |
+          if [ -f "$QA_OUT/status/serve.pid" ]; then kill "$(cat "$QA_OUT/status/serve.pid")" 2>/dev/null || true; fi
+
+      - name: Publish results to orphan branch redesign-qa-results
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash qa/ci/publish.sh
