@@ -1,0 +1,20 @@
+{
+  "name": "unqops-redesign-qa",
+  "private": true,
+  "type": "module",
+  "description": "Playwright + axe + Lighthouse harness for the redesign/futuristic-ui-v1 branch. Runs only in GitHub Actions (never locally on small sandboxes).",
+  "scripts": {
+    "tour": "node run.mjs",
+    "lighthouse": "node lighthouse.mjs",
+    "collect": "node collect.mjs",
+    "summary": "node summary.mjs",
+    "contrast": "node contrast.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.2.0",
+    "playwright": "^1.49.0",
+    "sharp": "^0.33.5"
+  }
+}

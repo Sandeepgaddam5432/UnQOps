@@ -191,17 +191,17 @@ In dark, depth comes from **lighter surfaces + hairline + top sheen**, not from 
 | operator | `#A6B0BC` | `#46505A` |
 | invalid | `#FF5C7A` | `#B5183F` |
 | selection | `rgb(46 230 197 / .22)` | `rgb(0 107 87 / .18)` |
-| ANSI black / bright black | `#6E7A88` / `#7C8896` | `#46505A` / `#5E6872` |
+| ANSI black / bright black | `#717D8B` / `#7C8896` | `#46505A` / `#5E6872` |
 | ANSI red / bright | `#FF5C7A` / `#FF8AA0` | `#B5183F` / `#D12B55` |
 | ANSI green / bright | `#8FE04F` / `#B1F27F` | `#356B0E` / `#477F1B` |
 | ANSI yellow / bright | `#F4B740` / `#FFD275` | `#7D5000` / `#946200` |
-| ANSI blue / bright | `#6AA8FF` / `#9CC5FF` | `#1F5FBF` / `#2F74DB` |
+| ANSI blue / bright | `#6AA8FF` / `#9CC5FF` | `#1F5FBF` / `#2A6AD0` |
 | ANSI magenta / bright | `#D58BFF` / `#E5B5FF` | `#8A2BB0` / `#A33FCB` |
-| ANSI cyan / bright | `#2EE6C5` / `#8CF7E2` | `#0B6A7A` / `#0E8296` |
+| ANSI cyan / bright | `#2EE6C5` / `#8CF7E2` | `#0B6A7A` / `#0B7A8E` |
 | ANSI white / bright | `#D5DBE2` / `#EDF1F5` | `#262E37` / `#0E1215` |
 | terminal bg / fg / cursor | `#07090B` / `#D5DBE2` / `#2EE6C5` | `#FAF9F6` / `#262E37` / `#006B57` |
 
-(All code roles verified ≥ 4.5:1 on their backgrounds except ANSI black, to be checked in Stage 2 with the contrast script and adjusted if < 4.5.)
+(Every pair in DESIGN §2.1 and §2.7 is verified by `node qa/contrast.mjs` — all pass; re-run it after any token change.)
 
 ### 2.8 Legacy map (Layer 2) — exact re-pointing in `app/styles/variables.scss`
 
