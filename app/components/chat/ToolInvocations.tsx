@@ -422,7 +422,7 @@ const ToolCallsList = memo(({ toolInvocations, toolCallAnnotations, addToolResul
                     <button
                       className={classNames(
                         'inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-normal rounded-lg transition-colors',
-                        'bg-accent-500 hover:bg-accent-600',
+                        'bg-teal-500 hover:bg-teal-600',
                         'text-black',
                         'disabled:opacity-50 disabled:cursor-not-allowed',
                       )}

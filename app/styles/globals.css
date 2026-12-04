@@ -1,0 +1,386 @@
+/* ============================================================================
+ * UnQOps — Design System Entry Point (Tailwind v4 + shadcn/ui)
+ * ============================================================================
+ *
+ * WHY THIS FILE EXISTS
+ * --------------------
+ * Before the redesign this project used UnoCSS (`uno.config.ts`) with a custom
+ * `unqops.elements.*` theme. We migrated to **Tailwind v4** so that shadcn/ui
+ * components can be dropped in verbatim (100% visual parity).
+ *
+ * THREE LAYERS — do not mix them up
+ * --------------------------------
+ *  1. STATIC PALETTE      @theme { --color-gray-*, --color-teal-* ... }
+ *                         Never changes between light/dark.
+ *  2. SEMANTIC TOKENS     :root / [data-theme="dark"] { --background, --primary, ... }
+ *                         These values DO change between themes.
+ *  3. BRIDGE              @theme inline { --color-unqops-elements-*: var(--unqops-elements-*) }
+ *                         Legacy compatibility so ~113 existing TSX files keep
+ *                         working untouched. See docs/REDESIGN/02-token-map.md
+ *
+ * DARK MODE
+ * ---------
+ * shadcn ships with `.dark` class. UnQOps uses a `data-theme` attribute on
+ * <html> (set by app/lib/stores/theme.ts). We remap the variant instead of
+ * touching 58 files / ~898 `dark:` usages.
+ *
+ * IMPORTANT INVARIANTS
+ * --------------------
+ *  - `--radius` is the single source of truth for corner radius (shadcn).
+ *  - Semantic tokens must be defined for BOTH `:root` and `[data-theme="dark"]`.
+ *  - Never hardcode a hex value inside a component; add a token here instead.
+ * ========================================================================= */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Dark variant → UnQOps' data-theme attribute (shadcn default is `.dark`). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ============================================================================
+ * 1. STATIC PALETTE
+ * ========================================================================= */
+
+@theme {
+  /* Typography — shadcn/ui reference uses Geist (loaded in app/root.tsx). */
+  --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /*
+   * `gray` is intentionally remapped from the old blue-tinted slate palette to
+   * Tailwind's *neutral* ramp. Why: shadcn's default base color is `neutral`,
+   * and ~400 legacy `gray-*` utility usages then inherit the monochrome look
+   * without a single file edit.
+   *
+   * Values mirror shadcn's semantic tokens (0.145 / 0.205 / 0.269 / 0.708 ...).
+   */
+  --color-gray-50: oklch(0.985 0 0);
+  --color-gray-100: oklch(0.97 0 0);
+  --color-gray-200: oklch(0.922 0 0);
+  --color-gray-300: oklch(0.87 0 0);
+  --color-gray-400: oklch(0.708 0 0);
+  --color-gray-500: oklch(0.556 0 0);
+  --color-gray-600: oklch(0.439 0 0);
+  --color-gray-700: oklch(0.371 0 0);
+  --color-gray-800: oklch(0.269 0 0);
+  --color-gray-900: oklch(0.205 0 0);
+  --color-gray-950: oklch(0.145 0 0);
+}
+
+/* ============================================================================
+ * 2. SEMANTIC TOKENS — shadcn/ui `neutral` base color
+ * ========================================================================= */
+
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0); /* UnQOps extension (v4 dropped it) */
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /* UnQOps extensions — status colours used by ~40 legacy components. */
+  --success: oklch(0.627 0.17 149.214);
+  --warning: oklch(0.769 0.188 70.08);
+  --info: oklch(0.646 0.222 41.116);
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+[data-theme='dark'] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --success: oklch(0.723 0.16 149.579);
+  --warning: oklch(0.828 0.189 84.429);
+  --info: oklch(0.704 0.191 22.216);
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ============================================================================
+ * 3. BRIDGE — shadcn tokens → Tailwind utilities  (mapped once, used everywhere)
+ * ========================================================================= */
+
+@theme inline {
+  /*
+   * Radius scale — derived from `--radius`, exactly like shadcn/ui.
+   * `inline` is required: the calc() must be re-evaluated where it is used.
+   */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ------------------------------------------------------------------------
+   * LEGACY BRIDGE (UnQOps → shadcn)
+   * ------------------------------------------------------------------------
+   * These ~60 re-exports keep the pre-redesign class names
+   * (`bg-unqops-elements-bg-depth-1`, `text-unqops-elements-textPrimary`, …)
+   * resolving to the NEW shadcn tokens.
+   *
+   * Consequence: old components automatically inherit the new design.
+   * Do NOT delete these until `docs/REDESIGN/03-progress.md` says Phase 7 is
+   * done, otherwise ~113 files lose their styling silently.
+   * --------------------------------------------------------------------- */
+  --color-unqops-elements-borderColor: var(--unqops-elements-borderColor);
+  --color-unqops-elements-borderColorActive: var(--unqops-elements-borderColorActive);
+  --color-unqops-elements-background-depth-1: var(--unqops-elements-bg-depth-1);
+  --color-unqops-elements-background-depth-2: var(--unqops-elements-bg-depth-2);
+  --color-unqops-elements-background-depth-3: var(--unqops-elements-bg-depth-3);
+  --color-unqops-elements-background-depth-4: var(--unqops-elements-bg-depth-4);
+  --color-unqops-elements-textPrimary: var(--unqops-elements-textPrimary);
+  --color-unqops-elements-textSecondary: var(--unqops-elements-textSecondary);
+  --color-unqops-elements-textTertiary: var(--unqops-elements-textTertiary);
+  --color-unqops-elements-code-background: var(--unqops-elements-code-background);
+  --color-unqops-elements-code-text: var(--unqops-elements-code-text);
+  --color-unqops-elements-button-primary-background: var(--unqops-elements-button-primary-background);
+  --color-unqops-elements-button-primary-backgroundHover: var(
+    --unqops-elements-button-primary-backgroundHover
+  );
+  --color-unqops-elements-button-primary-text: var(--unqops-elements-button-primary-text);
+  --color-unqops-elements-button-secondary-background: var(
+    --unqops-elements-button-secondary-background
+  );
+  --color-unqops-elements-button-secondary-backgroundHover: var(
+    --unqops-elements-button-secondary-backgroundHover
+  );
+  --color-unqops-elements-button-secondary-text: var(--unqops-elements-button-secondary-text);
+  --color-unqops-elements-button-danger-background: var(--unqops-elements-button-danger-background);
+  --color-unqops-elements-button-danger-backgroundHover: var(
+    --unqops-elements-button-danger-backgroundHover
+  );
+  --color-unqops-elements-button-danger-text: var(--unqops-elements-button-danger-text);
+  --color-unqops-elements-item-contentDefault: var(--unqops-elements-item-contentDefault);
+  --color-unqops-elements-item-contentActive: var(--unqops-elements-item-contentActive);
+  --color-unqops-elements-item-contentAccent: var(--unqops-elements-item-contentAccent);
+  --color-unqops-elements-item-contentDanger: var(--unqops-elements-item-contentDanger);
+  --color-unqops-elements-item-backgroundDefault: var(--unqops-elements-item-backgroundDefault);
+  --color-unqops-elements-item-backgroundActive: var(--unqops-elements-item-backgroundActive);
+  --color-unqops-elements-item-backgroundAccent: var(--unqops-elements-item-backgroundAccent);
+  --color-unqops-elements-item-backgroundDanger: var(--unqops-elements-item-backgroundDanger);
+  --color-unqops-elements-loader-background: var(--unqops-elements-loader-background);
+  --color-unqops-elements-loader-progress: var(--unqops-elements-loader-progress);
+  --color-unqops-elements-artifacts-background: var(--unqops-elements-artifacts-background);
+  --color-unqops-elements-artifacts-backgroundHover: var(
+    --unqops-elements-artifacts-backgroundHover
+  );
+  --color-unqops-elements-artifacts-borderColor: var(--unqops-elements-artifacts-borderColor);
+  --color-unqops-elements-artifacts-inlineCode-background: var(
+    --unqops-elements-artifacts-inlineCode-background
+  );
+  --color-unqops-elements-artifacts-inlineCode-text: var(
+    --unqops-elements-artifacts-inlineCode-text
+  );
+  --color-unqops-elements-actions-background: var(--unqops-elements-actions-background);
+  --color-unqops-elements-actions-code-background: var(--unqops-elements-actions-code-background);
+  --color-unqops-elements-messages-background: var(--unqops-elements-messages-background);
+  --color-unqops-elements-messages-linkColor: var(--unqops-elements-messages-linkColor);
+  --color-unqops-elements-messages-code-background: var(
+    --unqops-elements-messages-code-background
+  );
+  --color-unqops-elements-messages-inlineCode-background: var(
+    --unqops-elements-messages-inlineCode-background
+  );
+  --color-unqops-elements-messages-inlineCode-text: var(--unqops-elements-messages-inlineCode-text);
+  --color-unqops-elements-icon-success: var(--unqops-elements-icon-success);
+  --color-unqops-elements-icon-error: var(--unqops-elements-icon-error);
+  --color-unqops-elements-icon-primary: var(--unqops-elements-icon-primary);
+  --color-unqops-elements-icon-secondary: var(--unqops-elements-icon-secondary);
+  --color-unqops-elements-icon-tertiary: var(--unqops-elements-icon-tertiary);
+  --color-unqops-elements-preview-addressBar-background: var(
+    --unqops-elements-preview-addressBar-background
+  );
+  --color-unqops-elements-preview-addressBar-backgroundHover: var(
+    --unqops-elements-preview-addressBar-backgroundHover
+  );
+  --color-unqops-elements-preview-addressBar-backgroundActive: var(
+    --unqops-elements-preview-addressBar-backgroundActive
+  );
+  --color-unqops-elements-preview-addressBar-text: var(--unqops-elements-preview-addressBar-text);
+  --color-unqops-elements-preview-addressBar-textActive: var(
+    --unqops-elements-preview-addressBar-textActive
+  );
+  --color-unqops-elements-terminals-background: var(--unqops-elements-terminals-background);
+  --color-unqops-elements-terminals-buttonBackground: var(
+    --unqops-elements-terminals-buttonBackground
+  );
+  --color-unqops-elements-dividerColor: var(--unqops-elements-dividerColor);
+  --color-unqops-elements-prompt-background: var(--unqops-elements-prompt-background);
+  --color-unqops-elements-sidebar-dropdownShadow: var(--unqops-elements-sidebar-dropdownShadow);
+  --color-unqops-elements-sidebar-buttonBackgroundDefault: var(
+    --unqops-elements-sidebar-buttonBackgroundDefault
+  );
+  --color-unqops-elements-sidebar-buttonBackgroundHover: var(
+    --unqops-elements-sidebar-buttonBackgroundHover
+  );
+  --color-unqops-elements-sidebar-buttonText: var(--unqops-elements-sidebar-buttonText);
+  --color-unqops-elements-cta-background: var(--unqops-elements-cta-background);
+  --color-unqops-elements-cta-text: var(--unqops-elements-cta-text);
+}
+
+/* ============================================================================
+ * 4. BASE LAYER
+ * ========================================================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ============================================================================
+ * 5. UTILITIES — ports of the old `uno.config.ts` shortcuts
+ * ========================================================================= */
+
+@utility transition-theme {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility kdb {
+  background-color: var(--unqops-elements-code-background);
+  color: var(--unqops-elements-code-text);
+  padding: 0.25rem;
+  padding-inline: 0.375rem;
+  border-radius: var(--radius-md);
+}
+
+@utility max-w-chat {
+  max-width: var(--chat-max-width);
+}
+
+/* ============================================================================
+ * 6. LEGACY: source-level note
+ * ----------------------------------------------------------------------------
+ * `uno.config.ts` was deleted in this migration. The old custom icon collection
+ * (`i-unqops:*`) is re-implemented as plain CSS in `app/styles/brand-icons.scss`
+ * so all 20 existing usages keep working with zero component changes.
+ * ========================================================================= */

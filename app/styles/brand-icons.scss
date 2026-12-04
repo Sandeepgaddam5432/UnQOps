@@ -1,0 +1,75 @@
+/* ============================================================================
+ * UnQOps — Brand icon collection (UnoCSS `presetIcons` replacement)
+ * ============================================================================
+ *
+ * CONTEXT
+ * -------
+ * Before the migration, `uno.config.ts` built a custom icon collection from
+ * `./icons/*.svg` via `presetIcons`, exposed as `i-unqops:<name>` classes used
+ * in 20 places (StarterTemplates, ChatBox, MCPTools, ExpoQrModal,
+ * ConnectionDiagnostics, utils/constants.ts).
+ *
+ * UnoCSS is gone, so this file re-implements exactly the same class names using
+ * standard CSS masks. Zero component changes were required.
+ *
+ * HOW IT WORKS
+ * ------------
+ *   - `background-color: currentColor`  → icon inherits `text-*` colour
+ *   - `mask-image: url(...)`           → the SVG acts as an alpha mask
+ *   - wrapped in `:where()`            → specificity 0, so sizing utilities
+ *                                        (`w-8 h-8`, `text-xl`) still win
+ *
+ * TO ADD AN ICON
+ * --------------
+ *   1. drop `icons/<name>.svg`
+ *   2. add `<name>` to `$brand-icons` below
+ * ========================================================================= */
+
+@mixin unqops-brand-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+$brand-icons: (
+  'angular',
+  'astro',
+  'chat',
+  'expo',
+  'expo-brand',
+  'logo',
+  'logo-text',
+  'mcp',
+  'nativescript',
+  'netlify',
+  'nextjs',
+  'nuxt',
+  'qwik',
+  'react',
+  'remix',
+  'remotion',
+  'shadcn',
+  'slidev',
+  'solidjs',
+  'stars',
+  'svelte',
+  'typescript',
+  'vite',
+  'vue'
+);
+
+@each $name in $brand-icons {
+  :where(.i-unqops\:#{$name}) {
+    @include unqops-brand-icon;
+    -webkit-mask-image: url('../../icons/#{$name}.svg');
+    mask-image: url('../../icons/#{$name}.svg');
+  }
+}

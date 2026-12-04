@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { vitePlugin as remixVitePlugin } from '@remix-run/dev';
+import tailwindcss from '@tailwindcss/vite';
 import UnoCSS from 'unocss/vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { optimizeCssModules } from 'vite-plugin-optimize-css-modules';
@@ -26,6 +27,8 @@ export default defineConfig((config) => {
       target: 'esnext',
     },
     plugins: [
+      /* Tailwind v4 first: it must own CSS processing before Remix sees it. */
+      tailwindcss(),
       nodePolyfills({
         include: ['path', 'buffer', 'process'],
       }),
@@ -38,7 +41,7 @@ export default defineConfig((config) => {
         },
         serverModuleFormat: 'esm',
       }),
-      UnoCSS(),
+      UnoCSS(), // icons only — see uno.config.ts
       tsconfigPaths(),
       config.mode === 'production' && optimizeCssModules({ apply: 'build' }),
       {

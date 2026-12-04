@@ -6,7 +6,7 @@ export const ExportChatButton = ({ exportChat }: { exportChat?: () => void }) =>
   return (
     <div className="flex border border-unqops-elements-borderColor rounded-md overflow-hidden mr-2 text-sm">
       <DropdownMenu.Root>
-        <DropdownMenu.Trigger className="rounded-md items-center justify-center [&:is(:disabled,.disabled)]:cursor-not-allowed [&:is(:disabled,.disabled)]:opacity-60 px-3 py-1.5 text-xs bg-unqops-elements-background-depth-2 text-unqops-elements-textPrimary [&:not(:disabled,.disabled)]:hover:bg-unqops-elements-button-primary-backgroundHover outline-accent-500 flex gap-1.7">
+        <DropdownMenu.Trigger className="rounded-md items-center justify-center [&:is(:disabled,.disabled)]:cursor-not-allowed [&:is(:disabled,.disabled)]:opacity-60 px-3 py-1.5 text-xs bg-unqops-elements-background-depth-2 text-unqops-elements-textPrimary [&:not(:disabled,.disabled)]:hover:bg-unqops-elements-button-primary-backgroundHover outline-teal-500 flex gap-1.7">
           Export
           <span className={classNames('i-ph:caret-down transition-transform')} />
         </DropdownMenu.Trigger>

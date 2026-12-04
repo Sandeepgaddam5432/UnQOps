@@ -96,7 +96,7 @@ const FileModifiedDropdown = memo(
               <Popover.Button className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg bg-unqops-elements-background-depth-2 hover:bg-unqops-elements-background-depth-3 transition-colors text-unqops-elements-item-contentDefault">
                 <span>File Changes</span>
                 {hasChanges && (
-                  <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-500 text-xs flex items-center justify-center border border-accent-500/30">
+                  <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-500 text-xs flex items-center justify-center border border-teal-500/30">
                     {modifiedFiles.length}
                   </span>
                 )}
@@ -259,7 +259,7 @@ const FileModifiedDropdown = memo(
                         onClick={() => {
                           navigator.clipboard.writeText(filteredFiles.map(([filePath]) => filePath).join('\n'));
                           toast('File list copied to clipboard', {
-                            icon: <div className="i-ph:check-circle text-accent-500" />,
+                            icon: <div className="i-ph:check-circle text-teal-500" />,
                           });
                         }}
                         className="w-full flex items-center justify-center gap-2 px-3 py-1.5 text-sm rounded-lg bg-unqops-elements-background-depth-1 hover:bg-unqops-elements-background-depth-3 transition-colors text-unqops-elements-textTertiary hover:text-unqops-elements-textPrimary"

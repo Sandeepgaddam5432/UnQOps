@@ -4,7 +4,8 @@
     --workbench-left: 0;
 
     .Chat {
-      --at-apply: unqops-ease-cubic-bezier;
+      /* was: --at-apply: unqops-ease-cubic-bezier (UnoCSS shortcut, now inlined) */
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
       transition-property: transform, opacity;
       transition-duration: 0.3s;
       will-change: transform, opacity;
