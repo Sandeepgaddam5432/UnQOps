@@ -43,7 +43,16 @@ export default defineConfig((config) => {
           return null;
         },
       },
-      config.mode !== 'test' && remixCloudflareDevProxy(),
+      /*
+       * Cloudflare dev proxy is only needed while serving (`vite dev`) — it boots
+       * Miniflare/workerd to emulate the Workers runtime.
+       *
+       * Running it during `vite build` was pre-existing behaviour and is
+       * pointless for a static Pages build: it adds ~1s and makes the build fail
+       * in any environment where workerd cannot mmap its arena (containers,
+       * sandboxes, CI with VSS limits).
+       */
+      config.command === 'serve' && config.mode !== 'test' && remixCloudflareDevProxy(),
       remixVitePlugin({
         future: {
           v3_fetcherPersist: true,

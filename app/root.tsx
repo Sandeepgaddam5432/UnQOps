@@ -27,6 +27,7 @@ export const links: LinksFunction = () => [
     href: '/favicon.svg',
     type: 'image/svg+xml',
   },
+
   /*
    * ORDER MATTERS:
    *   1. globals.css   → Tailwind v4 + shadcn tokens (preflight + utilities)

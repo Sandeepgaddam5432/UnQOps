@@ -1,0 +1,126 @@
+name: Design migration check
+
+# Purpose: verify the Tailwind v4 + shadcn/ui migration on a machine that has
+# enough RAM (the local dev sandbox does not).
+#
+# Runs on every branch named redesign/** and can be triggered manually.
+# See DESIGN_MIGRATION/04-verify.md §2 for the same steps locally.
+
+on:
+  push:
+    branches:
+      - 'redesign/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'app/**'
+      - 'uno.config.ts'
+      - 'vite.config.ts'
+      - 'vite-electron.config.ts'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Install / typecheck / build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Reads the pnpm version from package.json `packageManager` (9.4.0).
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Tool versions
+        run: |
+          node -v
+          pnpm -v
+
+      # This is the step that failed on Cloudflare in build #1.
+      # A stale lockfile must fail here, loudly, and early.
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      # IMPORTANT: the build must run BEFORE typecheck.
+      # `functions/[[path]].ts` imports `../build/server`, so `tsc` fails on a
+      # clean checkout when build/ does not exist yet.
+      - name: Build
+        run: pnpm build 2>&1 | tee build.log
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # Regression guard for the exact class of bug that broke Cloudflare build #2
+      # (`@apply` of an unknown utility inside a standalone CSS entry).
+      - name: CSS contract checks
+        run: |
+          set -u
+          cat build/client/assets/*.css > /tmp/all.css
+          CSS=/tmp/all.css
+          echo "combined CSS: $(du -h "$CSS" | cut -f1)"
+          echo
+
+          fail=0
+          check() {
+            if grep -qF -- "$2" "$CSS"; then
+              echo "PASS  $3"
+            else
+              echo "FAIL  $3   (expected to find: $2)"
+              fail=1
+            fi
+          }
+
+          check "$CSS" "--background:"                              "shadcn :root background token"
+          check "$CSS" "data-theme=dark"                            "dark variant compiled against [data-theme]"
+          check "$CSS" "oklch("                                     "oklch colour space present"
+          check "$CSS" ".bg-background"                             "shadcn utility bg-background"
+          check "$CSS" ".text-muted-foreground"                     "shadcn utility text-muted-foreground"
+          check "$CSS" ".bg-unqops-elements-background-depth-1"     "legacy bridge utility (113 files depend on it)"
+          check "$CSS" ".text-unqops-elements-textPrimary"          "legacy bridge text token"
+          check "$CSS" ".i-ph\\:"                                   "phosphor icon classes emitted"
+          check "$CSS" ".i-unqops\\:"                               "custom brand icon classes emitted"
+          check "$CSS" "--radius:"                                  "shadcn radius token"
+
+          echo
+          if [ "$fail" -ne 0 ]; then
+            echo "One or more design-system contract checks failed."
+            exit 1
+          fi
+          echo "All design-system contract checks passed."
+
+      - name: Upload build output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-client
+          path: build/client
+          retention-days: 3
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build.log
+            /tmp/all.css
+          if-no-files-found: ignore
+          retention-days: 3
