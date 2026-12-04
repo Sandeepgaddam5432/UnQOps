@@ -4,6 +4,51 @@ One entry per working session. Newest at the top.
 
 ---
 
+## Session 1b — CI fix: `pnpm-lock.yaml` synchronisation
+
+**Trigger:** Cloudflare Pages build failed at `pnpm install`:
+
+```
+ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because
+pnpm-lock.yaml is not up to date with package.json
+```
+
+**Cause:** session 1 edited `package.json` (+tailwindcss, +@tailwindcss/vite,
++tw-animate-css, +@radix-ui/react-slot, +@iconify-json/simple-icons,
+−@unocss/reset) but the lockfile was never regenerated — there was no `pnpm`
+and no working `npm` in the authoring environment.
+
+**Fix:** vendored the standalone pnpm 9.4.0 CLI (downloaded the npm tarball with
+`curl`, ran `node bin/pnpm.cjs`) and regenerated only the lockfile:
+
+```bash
+node /tmp/pnpm/package/bin/pnpm.cjs install --lockfile-only --ignore-scripts
+```
+
+**Drift audit** (old lockfile vs new):
+
+| Check | Result |
+|---|---|
+| `vite` | `5.4.19` → `5.4.19` ✅ |
+| `react` | `18.3.1` → `18.3.1` ✅ |
+| `@remix-run/*` | `2.16.8` → `2.16.8` ✅ |
+| Packages removed | **none** ✅ |
+| Packages added | 33 — exactly the Tailwind/lightningcss/oxide stack + `@iconify-json/simple-icons` ✅ |
+| Real version changes | 0 (only peer-suffix strings changed, e.g. `jiti@1.21.7` → `jiti@2.7.0`) |
+
+**Validated:** `pnpm install --frozen-lockfile --lockfile-only` exits `0`,
+which is the exact check Cloudflare performs.
+
+**Lesson for future sessions:** any `package.json` dependency edit **must** be
+followed by a lockfile regeneration, otherwise CI fails before compiling a
+single line. Add to the pre-push checklist:
+
+```bash
+pnpm install --frozen-lockfile --lockfile-only   # must exit 0
+```
+
+---
+
 ## Session 1 — Foundation: UnoCSS → Tailwind v4 + shadcn token layer
 
 **Scope:** Phases 1–5. No component redesign yet (that is Phase 6).
